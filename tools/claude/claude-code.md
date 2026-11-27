@@ -4,89 +4,20 @@ https://claude.com/download
 
 ## Claude Desktop 3P
 
-```json
-{
-  "$schemaVersion": 2,
-  "inference": {
-    "provider": "gateway",
-    "baseUrl": "https://new-api.iohubonline.club",
-    "credential": {
-      "kind": "static",
-      "apiKey": "<YOUR_API_KEY>"
-    }
-  },
-  "chatSurface": {
-    "enabled": false
-  },
-  "models": {
-    "list": [
-      {
-        "name": "claude-opus-4-8",
-        "labelOverride": "Claude Opus 4.8",
-        "supports1m": true,
-        "prefer1m": true,
-        "anthropicFamilyTier": "opus"
-      },
-      {
-        "name": "claude-opus-5",
-        "labelOverride": "Claude Opus 5",
-        "supports1m": true,
-        "prefer1m": true,
-        "anthropicFamilyTier": "opus",
-        "isFamilyDefault": true
-      },
-      {
-        "name": "claude-sonnet-5",
-        "labelOverride": "Claude Sonnet 5",
-        "supports1m": true,
-        "prefer1m": true,
-        "anthropicFamilyTier": "sonnet",
-        "isFamilyDefault": true
-      },
-      {
-        "name": "claude-fable-5",
-        "labelOverride": "Claude Fable 5",
-        "supports1m": true,
-        "prefer1m": true,
-        "anthropicFamilyTier": "fable",
-        "isFamilyDefault": false,
-        "maxEffort": "max"
-      },
-      {
-        "name": "claude-fable-5-1",
-        "labelOverride": "Claude Fable 5.1",
-        "supports1m": true,
-        "prefer1m": true,
-        "anthropicFamilyTier": "fable",
-        "isFamilyDefault": true,
-        "maxEffort": "max"
-      }
-    ]
-  },
-  "mcp": {
-    "managedServers": [
-      {
-        "name": "Web search",
-        "headers": {
-          "X-Subscription-Token": "<YOUR_BRAVE_APP_KEY>"
-        },
-        "server": "websearch",
-        "provider": "brave",
-        "toolPolicy": {
-          "web_search": "allow"
-        }
-      }
-    ]
-  },
-  "workspace": {
-    "skipWebFetchPreflight": true,
-    "allowedEgressHosts": [
-      "*"
-    ],
-    "userContentRendererUrl": "<YOUR_RENDERER_URL>"
-  }
-}
-```
+在 Desktop 设置界面里配，落盘在 `~/Library/Application Support/Claude-3p/configLibrary/<id>.json`。这里只记配了哪些，不存完整 JSON（2026-11-27 核对）：
+
+- Inference：provider 为 `gateway`，Base URL 为 `https://new-api.iohubonline.club`，凭据用 static API key
+- Chat 标签页关闭
+- 模型：开启 model discovery，默认优先 1M context，默认 effort 为 `xhigh`
+- 手动列出的模型：`claude-sonnet-5-5`、`claude-fable-5-2`、`claude-opus-5-5`、`claude-opus-4-6`，都开 1M 且默认用 1M；前三个是各自 family 的默认，effort 上限 `max`；`claude-opus-4-6` effort 上限 `xhigh`
+- Opus 4.6 不是原生 1M，要靠 `supports1m` 显式打开，且取决于上游账号是否支持；Opus 4.7+、Sonnet 5+、Fable 默认就是 1M
+- MCP：托管的 Web search，provider 为 Brave（需要 `X-Subscription-Token`），`web_search` 设为 allow
+- Workspace：跳过 WebFetch preflight，egress 允许所有 host（`*`），配了 user content renderer URL
+
+## Claude Code CLI
+
+- Base URL、token、默认模型都写在 `~/.claude/settings.json` 的 `env`（见下面 Settings），sophia、eilin 都不再从 `~/.zshrc.private` 读取（2026-11-27）
+- Desktop 里的 Claude Code 也读 `~/.claude/settings.json`，但 provider / auth 由 Desktop 托管（`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`），`settings.json` 里的 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN` 不生效，走上面 Desktop 3P 配的 gateway
 
 ## Personalization
 
@@ -104,15 +35,35 @@ For terms that may be difficult to understand, add a concise Chinese explanation
 ```json
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "theme": "auto",
-  "effortLevel": "xhigh",
   "env": {
-    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
-  }
+    "ANTHROPIC_BASE_URL": "https://new-api.iohubonline.club",
+    "ANTHROPIC_AUTH_TOKEN": "<YOUR_ANTHROPIC_AUTH_TOKEN>",
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5[1m]",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "claude-fable-5-2[1m]"
+  },
+  "model": "opus[1m]",
+  "enabledPlugins": {
+    "postman@claude-plugins-official": true,
+    "data-engineering@claude-plugins-official": true
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "auto"
 }
 ```
 
-模型、token、推理强度走环境变量，不写在 settings.json 里，见 `setup/<机器名>/zshrc.private`。
+不再设 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`：new-api 上有哪些模型是已知的，直接用 `ANTHROPIC_DEFAULT_*_MODEL` 指定，不需要自动发现（2026-11-27）。
 
 ## Custom slash commands
 

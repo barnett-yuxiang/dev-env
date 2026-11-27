@@ -21,7 +21,7 @@
 | 文件 | 说明 |
 |------|------|
 | `zshrc` | 原生 zsh 主配置，包含历史、补全、Git 提示符、别名、函数和各语言开发环境初始化 |
-| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Claude Code 令牌等敏感环境变量（建议 `chmod 600`） |
+| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Swagger Basic Auth 等敏感环境变量（建议 `chmod 600`） |
 | `zprofile` | login shell 初始化配置（Homebrew `shellenv`） |
 | `config.ghostty` | Ghostty 终端模拟器配置（字体、主题、窗口、滚动等） |
 
@@ -47,7 +47,7 @@
 
 | 工具 | 说明 |
 |------|------|
-| `claude` | Claude Code |
+| `claude` | Claude Code，New API 的 token、Base URL、默认模型写在 `~/.claude/settings.json` 的 `env`，见 [tools/claude/claude-code.md](../../tools/claude/claude-code.md) |
 | `codex` | OpenAI Codex CLI |
 | `copilot` | GitHub Copilot CLI |
 | `pi` | pi coding agent |
