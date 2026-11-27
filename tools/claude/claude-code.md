@@ -12,7 +12,7 @@ https://claude.com/download
 - 手动列出的模型：`claude-sonnet-5-5`、`claude-fable-5-2`、`claude-opus-5-5`、`claude-opus-4-6`，都开 1M 且默认用 1M；前三个是各自 family 的默认，effort 上限 `max`；`claude-opus-4-6` effort 上限 `xhigh`
 - Opus 4.6 不是原生 1M，要靠 `supports1m` 显式打开，且取决于上游账号是否支持；Opus 4.7+、Sonnet 5+、Fable 默认就是 1M
 - MCP：托管的 Web search，provider 为 Brave（需要 `X-Subscription-Token`），`web_search` 设为 allow
-- Workspace：跳过 WebFetch preflight，egress 允许所有 host（`*`），配了 user content renderer URL
+- Workspace：跳过 WebFetch preflight，egress 允许所有 host（`*`）；user content renderer URL 不配（设置界面里叫 Artifact preview iframe origin，不是填 API key 的地方）
 
 ## Claude Code CLI
 
