@@ -4,7 +4,7 @@ https://claude.com/download
 
 ## Claude Desktop 3P
 
-在 Desktop 设置界面里配，落盘在 `~/Library/Application Support/Claude-3p/configLibrary/<id>.json`。这里只记配了哪些，不存完整 JSON（2026-11-27 核对）：
+在 Desktop 设置界面里配，落盘在 `~/Library/Application Support/Claude-3p/configLibrary/<id>.json`。这里只记配了哪些，不存完整 JSON：
 
 - Inference：provider 为 `gateway`，Base URL 为 `https://new-api.iohubonline.club`，凭据用 static API key
 - Chat 标签页关闭
@@ -16,7 +16,7 @@ https://claude.com/download
 
 ## Claude Code CLI
 
-- Base URL、token、默认模型都写在 `~/.claude/settings.json` 的 `env`（见下面 Settings），sophia、eilin 都不再从 `~/.zshrc.private` 读取（2026-11-27）
+- Base URL、token、默认模型都写在 `~/.claude/settings.json` 的 `env`（见下面 Settings）
 - Desktop 里的 Claude Code 也读 `~/.claude/settings.json`，但 provider / auth 由 Desktop 托管（`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`），`settings.json` 里的 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN` 不生效，走上面 Desktop 3P 配的 gateway
 
 ## Personalization
@@ -63,7 +63,7 @@ For terms that may be difficult to understand, add a concise Chinese explanation
 }
 ```
 
-不再设 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`：new-api 上有哪些模型是已知的，直接用 `ANTHROPIC_DEFAULT_*_MODEL` 指定，不需要自动发现（2026-11-27）。
+不设 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`：new-api 上有哪些模型是已知的，直接用 `ANTHROPIC_DEFAULT_*_MODEL` 指定，不需要自动发现。
 
 ## Custom slash commands
 

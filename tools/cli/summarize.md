@@ -10,7 +10,7 @@ Config lives at `~/.summarize/config.json`, inspect with `summarize status`.
 
 When no API keys are configured, auto mode falls back to installed coding CLIs (claude, gemini, codex, copilot, ...).
 
-My current config (API key redacted):
+Example config (API key redacted):
 
 ```json
 {
@@ -28,7 +28,7 @@ My current config (API key redacted):
 
 ## Chrome Extension
 
-Prompt override (my current config):
+Prompt override:
 
 ```
 - Respond in Chinese while keeping professional terminology in English.

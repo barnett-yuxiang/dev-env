@@ -2,7 +2,7 @@
 
 https://github.com/earendil-works/pi
 
-pi coding agent，npm 包 `@earendil-works/pi-coding-agent`。用户级配置在 `~/.pi/agent/`，字段说明见安装目录自带的 `docs/`（`configuration.md`、`settings.md`、`models.md`）。以下按 sophia 记录（2026-11-27，pi 1.6.1）。
+pi coding agent，npm 包 `@earendil-works/pi-coding-agent`。用户级配置在 `~/.pi/agent/`，字段说明见安装目录自带的 `docs/`（`configuration.md`、`settings.md`、`models.md`）。
 
 ## 安装
 
@@ -38,7 +38,7 @@ pi 自管理安装（managed install）：`~/bin/pi` 软链到 `~/.pi/agent/bin/
 ```json
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "<PI_VERSION>",
   "theme": "dark",
 
   "defaultProvider": "anthropic",
@@ -73,4 +73,4 @@ pi 自管理安装（managed install）：`~/bin/pi` 软链到 `~/.pi/agent/bin/
 - `compaction.keepRecentTokens`：compaction 时最近 40000 token 原样保留、不做摘要，默认 20000
 - `collapseChangelog`：升级后只显示精简 changelog
 - `terminal.showTerminalProgress`：在终端 tab 上显示 OSC 9;4 进度
-- `lastChangelogVersion` 是 pi 自己写入的，不用手动改
+- `lastChangelogVersion`：pi 自己写入，记录上次显示过 changelog 的版本，新会话启动时只显示比它新的条目，不用手动改
