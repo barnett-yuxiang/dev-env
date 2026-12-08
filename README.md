@@ -29,6 +29,12 @@
 | [`cli/`](tools/cli/) | 命令行工具配置与技巧（`git.md` 含 SSH 配置、`summarize.md`） |
 | [`cursor/`](tools/cursor/) | Cursor 模型偏好与 User Rules，含 MCP 配置 |
 
+## 敏感信息检测
+
+push / PR 时由 [`.github/workflows/gitleaks.yml`](.github/workflows/gitleaks.yml) 运行 gitleaks，规则见 [`.gitleaks.toml`](.gitleaks.toml)：默认规则（token、API key、私钥等）+ 账户 / 密码 / 邮箱明文检测，占位符（`<...>`、`$VAR`、`xxx`）和机器名不算。新增 `setup/<环境名>/` 时把环境名加进 `.gitleaks.toml` 的机器名白名单。
+
+本地检查：`gitleaks git . -v`
+
 ## 常用维护命令
 
 ```bash
