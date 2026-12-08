@@ -11,7 +11,7 @@
 | 机型 | MacBook Air (M3) |
 | 芯片 | Apple M3 |
 | 内存 | 24 GB |
-| 系统 | macOS 26.7.1 |
+| 系统 | macOS 27.2.1 |
 | 架构 | Apple Silicon (arm64) |
 | 用途 | 个人开发机 |
 | 主要用户 | sophia |
@@ -108,9 +108,9 @@
 | 标题栏 | `macos-titlebar-style = tabs` |
 | 初始窗口 | 168 列 × 48 行 |
 | 光标 | 不闪烁 |
-| Scrollback | 约 100 MB |
+| Scrollback | 约 50 MB |
 | Option 键 | 左 Option 作为 Alt，右 Option 保留 macOS 行为 |
-| 桌面通知 | 关闭 |
+| 桌面通知 | 开启 |
 
 ## SSH 主机
 
