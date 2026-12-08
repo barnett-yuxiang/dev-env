@@ -12,8 +12,8 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
-        "/Users/sophia/repo_projects",
-        "/Users/sophia/GitHub"
+        "/Users/<USER>/repo_projects",
+        "/Users/<USER>/GitHub"
       ]
     },
     "git": {

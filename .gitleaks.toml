@@ -1,0 +1,29 @@
+# gitleaks 配置：默认规则（API key、token、私钥等）+ 账户 / 密码 / 邮箱明文检测
+
+[extend]
+useDefault = true
+
+# 账户、密码类变量赋了明文值，例如 FOO_PASSWORD="abc123"、username: bob
+[[rules]]
+id = "account-password"
+description = "账户 / 密码明文"
+regex = '''(?im)(?:^|[^\w-])[\w.]*(?:user_?name|user|account|login|email|passw(?:or)?d|pwd|access_code)["']?\s*[:=]\s*["']?([\w.@!#%&*+/=?^~-]{3,})'''
+secretGroup = 1
+keywords = ["user", "account", "login", "email", "pass", "pwd", "access_code"]
+
+[[rules.allowlists]]
+# 占位符：xxx、全大写变量名（GIT_USER_NAME）、布尔值
+regexes = ['''^(?:x{3,}|[A-Z][A-Z0-9_]+|true|false|null)$''']
+
+[[rules]]
+id = "email"
+description = "邮箱地址"
+regex = '''[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+[[rules.allowlists]]
+regexes = ['''^(?:git@|noreply@)''', '''@(?:example\.com|users\.noreply\.github\.com)$''']
+
+# 机器名（setup/ 下的目录名）不算敏感信息
+[[allowlists]]
+regexes = ['''^(?:sophia|eilin|lalalalisa|lalalalisa-wsl2|website-guangzhou|openclaw)$''']

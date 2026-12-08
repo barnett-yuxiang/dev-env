@@ -11,7 +11,7 @@
 | 机型 | MacBook Air (M3) |
 | 芯片 | Apple M3 |
 | 内存 | 24 GB |
-| 系统 | macOS 26.7.1 |
+| 系统 | macOS 27.2.1 |
 | 架构 | Apple Silicon (arm64) |
 | 用途 | 个人开发机 |
 | 主要用户 | sophia |
@@ -23,7 +23,7 @@
 | 文件 | 说明 |
 |------|------|
 | `zshrc` | zsh 主配置，包含 oh-my-zsh、主题、插件、别名、函数和各语言开发环境初始化 |
-| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Claude Code 令牌等敏感环境变量 |
+| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Swagger Basic Auth 等敏感环境变量 |
 | `zshenv` | 所有 zsh 会话都会加载的环境变量配置（加载 Cargo 环境） |
 | `zprofile` | login shell 初始化配置（Homebrew `shellenv`） |
 | `config.ghostty` | Ghostty 终端模拟器配置（字体、主题、窗口、滚动等） |
@@ -67,9 +67,9 @@
 
 | 工具 | 说明 |
 |------|------|
-| `claude` | Claude Code |
+| `claude` | Claude Code，New API 的 token、Base URL、默认模型写在 `~/.claude/settings.json` 的 `env`，见 [tools/claude/claude-code.md](../../tools/claude/claude-code.md) |
 | `copilot` | GitHub Copilot CLI |
-| `pi` | pi coding agent |
+| `pi` | pi coding agent，anthropic provider 走 New API，配置见 [tools/cli/pi.md](../../tools/cli/pi.md) |
 
 ### Agent Skills
 
@@ -108,9 +108,9 @@
 | 标题栏 | `macos-titlebar-style = tabs` |
 | 初始窗口 | 168 列 × 48 行 |
 | 光标 | 不闪烁 |
-| Scrollback | 约 100 MB |
+| Scrollback | 约 50 MB |
 | Option 键 | 左 Option 作为 Alt，右 Option 保留 macOS 行为 |
-| 桌面通知 | 关闭 |
+| 桌面通知 | 开启 |
 
 ## SSH 主机
 
