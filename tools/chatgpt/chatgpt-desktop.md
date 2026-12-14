@@ -50,9 +50,58 @@ I make cross-functional decisions across business, product, growth, and engineer
 
 ## Plugins
 
-| Plugin             | 用途                                                                        |
-| ------------------ | --------------------------------------------------------------------------- |
-| **Superpowers**    | 规范开发流程，包括需求梳理、方案设计、TDD、调试、Code Review 和完成前验证。 |
-| **Metabase**       | 连接并查询 Metabase，辅助数据探索和 Dashboard 分析。                        |
-| **Data Analytics** | 用于数据质量检查、KPI 设计、指标诊断、分析报告和数据可视化。                |
-| **Chrome**         | 操作当前 Chrome 会话，查看已登录页面、执行网页操作并收集页面证据。          |
+仅记录额外添加的插件，省略 Codex 内置和默认安装项。
+
+### Development & Deployment
+
+| 插件 | 用途 |
+| --- | --- |
+| **Superpowers** | 梳理开发需求、设计方案、编写测试、调试和审查代码。 |
+| **GitHub** | 查看仓库、跟进问题、审查合并请求和排查构建失败。 |
+| **Qodo** | 结合代码库上下文审查改动，整理并处理审查意见。 |
+| **Cloud Environment** | 在云端环境中操作文件、运行程序和排查问题。 |
+| **Vercel** | 部署网站，查看构建和运行日志。 |
+| **Neon** | 管理 PostgreSQL 数据库、分支和连接。 |
+| **Supabase** | 管理项目、查询数据库和维护表结构。 |
+| **Plugin Creator** | 创建和维护 ChatGPT 插件。 |
+| **WebMCP** | 为网站提供可由智能体调用的工具，并验证交互流程。 |
+
+### Data Analysis & Research
+
+| 插件 | 用途 |
+| --- | --- |
+| **Data（Data Analytics）** | 检查数据质量、定义指标、诊断异常并生成分析报告。 |
+| **Build Web Data Visualization** | 制作交互式图表和数据看板。 |
+| **Firecrawl** | 搜索网页，提取正文和结构化数据。 |
+| **Public Equity Investing** | 研究上市公司、分析财报和估值。 |
+| **Finances** | 汇总个人财务信息，分析收支和投资情况。 |
+| **Health** | 整理和分析个人健康数据。 |
+
+### Design & Content Creation
+
+| 插件 | 用途 |
+| --- | --- |
+| **Product Design** | 设计产品原型，评审界面和交互。 |
+| **Figma** | 查看和编辑设计稿，将设计转为代码。 |
+| **tldraw** | 绘制白板草图、流程图和架构图。 |
+| **Creative Production** | 构思营销创意，制作概念图和宣传素材。 |
+| **Canva** | 制作海报、社交媒体配图和演示文稿。 |
+| **CapCut** | 剪辑视频，添加字幕、音乐和特效。 |
+
+### Productivity & Writing
+
+| 插件 | 用途 |
+| --- | --- |
+| **Gmail** | 检索邮件、梳理往来内容和起草回复。 |
+| **Google Calendar** | 查看日程、查找空闲时间和安排会议。 |
+| **Google Contacts** | 查找联系人和联系方式。 |
+| **Google Drive** | 检索云端文件，编辑文档、表格和演示文稿。 |
+| **Notion** | 检索和维护知识库、项目页面和数据库。 |
+| **Writing Style** | 参考以往的写作样本，按个人风格起草内容。 |
+
+## Metabase MCP（模型上下文协议）
+
+在 ChatGPT 中查询 Metabase 数据，分析 Dashboard（仪表盘）。
+
+- 服务地址：<https://meta.iohubonline.club/api/metabase-mcp>
+- 登录方式：直接使用 OAuth（开放授权）登录。

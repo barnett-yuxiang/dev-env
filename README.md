@@ -24,7 +24,7 @@
 
 | 目录 | 说明 |
 |------|------|
-| [`chatgpt/`](tools/chatgpt/) | ChatGPT 桌面版个性化设置（`chatgpt-desktop.md`，含 ChatGPT、Codex、qy_crystal 自定义指令）与 Plugins |
+| [`chatgpt/`](tools/chatgpt/) | [ChatGPT 桌面版](tools/chatgpt/chatgpt-desktop.md)个性化设置（含 ChatGPT、Codex、qy_crystal 自定义指令）、额外添加的插件和 Metabase MCP（模型上下文协议） |
 | [`claude/`](tools/claude/) | Claude Code 个性化配置（CLAUDE.md、settings.json、hooks、MCP） |
 | [`cli/`](tools/cli/) | 命令行工具配置与技巧（`git.md` 含 SSH 配置、`summarize.md`） |
 | [`cursor/`](tools/cursor/) | Cursor 模型偏好与 User Rules，含 MCP 配置 |
