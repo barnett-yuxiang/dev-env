@@ -2,7 +2,7 @@
 
 ## Personalization
 
-Custom instructions 下分为 ChatGPT、Codex、AGENTS.md、qy_crystal 四项。
+Custom instructions 下分为 ChatGPT、Codex、qy_crystal 三项。
 
 ### ChatGPT
 
