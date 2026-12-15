@@ -23,7 +23,7 @@
 | 文件 | 说明 |
 |------|------|
 | `zshrc` | zsh 主配置，包含 oh-my-zsh、主题、插件、别名、函数和各语言开发环境初始化 |
-| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Swagger Basic Auth 等敏感环境变量 |
+| `zshrc.private` | 私有配置，例如 git 身份、Metabase 账号、Swagger Basic Auth、Brave Search API key 等敏感环境变量 |
 | `zshenv` | 所有 zsh 会话都会加载的环境变量配置（加载 Cargo 环境） |
 | `zprofile` | login shell 初始化配置（Homebrew `shellenv`） |
 | `config.ghostty` | Ghostty 终端模拟器配置（字体、主题、窗口、滚动等） |
@@ -96,6 +96,7 @@
 | 工具 | 作用 |
 |------|------|
 | `dev-garage` | 常用脚本与命令行工具集，已加入 `PATH`（[barnett-yuxiang/dev-garage](https://github.com/barnett-yuxiang/dev-garage)） |
+| `brave-search-headers` | 放在 `~/.local/bin/`，从 `~/.zshrc.private` 读 `BRAVE_SEARCH_API_KEY`，给 Claude Desktop 3P 的 Web search 当 header helper，见 [tools/claude/claude-code.md](../../tools/claude/claude-code.md#connectors) |
 | Docker Desktop | 提供 Docker CLI 补全 |
 | Homebrew keg-only 依赖 | `curl`、`sqlite`、`zlib`，在 `zshrc` 中为编译导出 `PATH` / `LDFLAGS` / `CPPFLAGS` / `PKG_CONFIG_PATH` |
 
