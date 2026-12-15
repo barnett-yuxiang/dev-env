@@ -26,4 +26,4 @@ regexes = ['''^(?:git@|noreply@)''', '''@(?:example\.com|users\.noreply\.github\
 
 # 机器名（setup/ 下的目录名）不算敏感信息
 [[allowlists]]
-regexes = ['''^(?:sophia|eilin|lalalalisa|lalalalisa-wsl2|website-guangzhou|openclaw)$''']
+regexes = ['''^(?:sophia|eilin|lalalalisa|website-guangzhou|openclaw)$''']
