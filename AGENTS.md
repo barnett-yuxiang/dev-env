@@ -12,7 +12,9 @@
 
 ## Git
 
-- 用中文写 commit message。
-- **不要自动推送**，`git push` 始终由用户手动执行。
-- 默认不做 `git add`、`git commit` 等操作，只输出 commit message 供用户手动复制和提交。
-- 例外：用户明确主动下令提交（如「提交一下」「commit」）时，才可以执行 `git add` 和 `git commit`；该授权只对当次指令有效。
+- 默认不执行 `git add`、`git commit` 等写操作。完成修改后，在回复末尾用代码块给出 commit message，由用户复制后自行提交。`git status`、`git diff`、`git log` 等只读命令不受限制。
+- 例外：用户明确下令提交（如「提交一下」「commit」）时，才执行 `git add` 和 `git commit`。授权只对当次指令有效；只暂存本次任务改动的文件，不用 `git add -A` 或 `git add .`。
+- **不要自动推送**：`git push` 默认由用户手动执行。用户明确下令推送（如「推送」「push」）时才执行，授权只对当次指令有效；要求提交不等于要求推送。
+- commit message 用中文写，专业术语保留英文。首行一句话概括改动；改动较多时空一行，按文件或主题列出要点。
+- Author 沿用本机 git config，不加 `--author`，不修改 `user.name`、`user.email`。
+- AI 参与时，在 commit message 末尾空一行，用 `Co-Authored-By` 写上实际使用的完整模型型号，如 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。
