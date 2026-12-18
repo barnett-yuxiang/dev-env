@@ -27,6 +27,8 @@
 | [`claude/`](tools/claude/) | Claude Code 与 Claude Desktop 3P 个性化配置（CLAUDE.md、settings.json、hooks、MCP、Brave web search 的 header helper 脚本） |
 | [`cli/`](tools/cli/) | 命令行工具配置与技巧（`git.md` 含 SSH 配置、`summarize.md`） |
 | [`cursor/`](tools/cursor/) | Cursor 模型偏好与 User Rules，含 MCP 配置 |
+| [`macos/`](tools/macos/) | macOS 自定义短语（文本替换），见 `text-replacements.md` |
+| [`skills/`](tools/skills/) | Agent Skills 清单、安装范围与更新方式 |
 
 ## 敏感信息检测
 
