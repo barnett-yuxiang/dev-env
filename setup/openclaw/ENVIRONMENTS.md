@@ -23,4 +23,4 @@ sudo apt install -y ripgrep jq fzf bat
 | `fzf` | 模糊搜索过滤器，可以接任何 stdin，常用来增强 Ctrl+R 历史搜索 |
 | `bat` | cat 的现代替代，带语法高亮、行号、git diff 标注 |
 
-Ubuntu 的 `bat` 包安装后二进制名是 `batcat`，需要在 shell 配置里 `alias bat='batcat'`（参照 [lalalalisa-wsl2](../lalalalisa-wsl2/bashrc) 的 `bashrc`）。
+Ubuntu 的 `bat` 包安装后二进制名是 `batcat`，需要在 shell 配置里 `alias bat='batcat'`（参照 [lalalalisa](../lalalalisa/wsl2.bashrc) 的 `wsl2.bashrc`）。

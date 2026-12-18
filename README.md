@@ -15,8 +15,7 @@
 |------|------|------|
 | [`eilin/`](setup/eilin/) | macOS (Apple Silicon) | 原生 zsh 配置（无 oh-my-zsh），见 `zshrc`、`zshrc.private`、`zprofile`、`config.ghostty` |
 | [`sophia/`](setup/sophia/) | macOS (Apple Silicon) | oh-my-zsh + Powerlevel10k，见 `zshrc`、`zshenv`、`zprofile`、`config.ghostty` |
-| [`lalalalisa/`](setup/lalalalisa/) | Windows 11 (HP) | Windows 宿主机，日常开发在其 WSL2 中进行 |
-| [`lalalalisa-wsl2/`](setup/lalalalisa-wsl2/) | WSL2 (Ubuntu 24) | bash 配置（`bashrc`），含 pyenv、nvm、fzf，及现代 CLI 工具链 |
+| [`lalalalisa/`](setup/lalalalisa/) | Windows 11 (HP) + WSL2 (Ubuntu 24) | 日常开发在 WSL2 中进行，WSL2 的 bash 配置（`wsl2.bashrc`），含 pyenv、nvm、fzf，及现代 CLI 工具链 |
 | [`openclaw/`](setup/openclaw/) | macOS / Ubuntu | OpenClaw 环境（搭建中），按平台分节，含 Ubuntu 现代 CLI 工具链安装说明 |
 | [`website-guangzhou/`](setup/website-guangzhou/) | Linux (阿里云 ECS) | 个人网站服务器，Ubuntu 22.04 + nginx |
 
@@ -25,9 +24,11 @@
 | 目录 | 说明 |
 |------|------|
 | [`chatgpt/`](tools/chatgpt/) | [ChatGPT 桌面版](tools/chatgpt/chatgpt-desktop.md)个性化设置（含 ChatGPT、Codex、qy_crystal 自定义指令）、额外添加的插件和 Metabase MCP（模型上下文协议） |
-| [`claude/`](tools/claude/) | Claude Code 个性化配置（CLAUDE.md、settings.json、hooks、MCP） |
+| [`claude/`](tools/claude/) | Claude Code 与 Claude Desktop 3P 个性化配置（CLAUDE.md、settings.json、hooks、MCP、Brave web search 的 header helper 脚本） |
 | [`cli/`](tools/cli/) | 命令行工具配置与技巧（`git.md` 含 SSH 配置、`summarize.md`） |
 | [`cursor/`](tools/cursor/) | Cursor 模型偏好与 User Rules，含 MCP 配置 |
+| [`macos/`](tools/macos/) | macOS 自定义短语（文本替换），见 `text-replacements.md` |
+| [`skills/`](tools/skills/) | Agent Skills 清单、安装范围与更新方式 |
 
 ## 敏感信息检测
 

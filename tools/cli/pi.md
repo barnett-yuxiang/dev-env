@@ -74,3 +74,11 @@ pi 自管理安装（managed install）：`~/bin/pi` 软链到 `~/.pi/agent/bin/
 - `collapseChangelog`：升级后只显示精简 changelog
 - `terminal.showTerminalProgress`：在终端 tab 上显示 OSC 9;4 进度
 - `lastChangelogVersion`：pi 自己写入，记录上次显示过 changelog 的版本，新会话启动时只显示比它新的条目，不用手动改
+
+## 可扩展点
+
+- **Skills** — `SKILL.md` 加附属文件，按需加载。`~/.pi/agent/skills/`、`.pi/skills/`，兼容 `~/.agents/skills/`。`/skill:<name>` 触发
+- **Extensions** — TypeScript 模块，注册 tool 和 `/command`、拦 tool call、改 TUI、加 provider 和 MCP。`~/.pi/agent/extensions/`、`.pi/extensions/`
+- **Packages** — 把上面几类打包分发：`pi install`、`pi list`、`pi update --extensions`
+- **Prompt templates** — `~/.pi/agent/prompts/review.md` 即 `/review`，支持 `$1`、`$@`
+- **MCP** — 内置 `builtin:mcp`，配置同 Cursor 的 `mcpServers`，工具默认以 `codemode` 暴露

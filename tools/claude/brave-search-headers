@@ -1,0 +1,12 @@
+#!/bin/zsh -f
+# Read only the Brave assignment. Do not execute the rest of the private file.
+pattern='^(export[[:blank:]]+)?BRAVE_SEARCH_API_KEY="([-A-Za-z0-9._~+/=]+)"$'
+key=''
+while IFS= read -r line || [[ -n "$line" ]]; do
+  [[ "$line" =~ $pattern ]] || continue
+  [[ -z "$key" ]] || exit 1
+  key=$match[2]
+done < "$HOME/.zshrc.private" || exit 1
+
+[[ -n "$key" ]] || exit 1
+builtin printf '{"X-Subscription-Token":"%s"}\n' "$key"
