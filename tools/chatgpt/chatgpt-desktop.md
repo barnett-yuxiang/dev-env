@@ -103,5 +103,5 @@ I make cross-functional decisions across business, product, growth, and engineer
 
 在 ChatGPT 中查询 Metabase 数据，分析 Dashboard（仪表盘）。
 
-- 服务地址：<https://meta.iohubonline.club/api/metabase-mcp>
+- 服务地址：<https://meta.livchat.company/api/metabase-mcp>
 - 登录方式：直接使用 OAuth（开放授权）登录。

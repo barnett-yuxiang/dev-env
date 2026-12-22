@@ -6,7 +6,7 @@ https://claude.com/download
 
 在 Desktop 设置界面里配，落盘在 `~/Library/Application Support/Claude-3p/configLibrary/<id>.json`。这里只记配了哪些，不存完整 JSON：
 
-- Inference：provider 为 `gateway`，Base URL 为 `https://new-api.iohubonline.club`，凭据用 static API key
+- Inference：provider 为 `gateway`，Base URL 为 `https://new-api.livchat.company`，凭据用 static API key
 - Chat 标签页关闭
 - 模型：开启 model discovery，默认优先 1M context，默认 effort 为 `xhigh`
 - 手动列出的模型：`claude-sonnet-5-5`、`claude-fable-5-2`、`claude-opus-5-5`、`claude-opus-4-6`，都开 1M 且默认用 1M；前三个是各自 family 的默认，effort 上限 `max`；`claude-opus-4-6` effort 上限 `xhigh`
@@ -17,7 +17,7 @@ https://claude.com/download
 ### Connectors
 
 - Brave web search：内置 Web search，provider 为 Brave，`web_search` 设为 allow。API key 不写进配置，由 header helper 脚本 [`brave-search-headers`](brave-search-headers) 从 `~/.zshrc.private` 读 `BRAVE_SEARCH_API_KEY`，输出 `{"X-Subscription-Token":"..."}`。脚本放到 `~/.local/bin/`，条目里设 `"headersHelper": "/Users/<USER>/.local/bin/brave-search-headers"`
-- metabase-iohub：查询 Metabase 数据。HTTP transport，地址 `https://meta.iohubonline.club/api/metabase-mcp`，OAuth 用 DCR（动态客户端注册），默认开启
+- metabase-iohub：查询 Metabase 数据。HTTP transport，地址 `https://meta.livchat.company/api/metabase-mcp`，OAuth 用 DCR（动态客户端注册），默认开启
 
 ## Claude Code CLI
 
@@ -41,7 +41,7 @@ For terms that may be difficult to understand, add a concise Chinese explanation
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
-    "ANTHROPIC_BASE_URL": "https://new-api.iohubonline.club",
+    "ANTHROPIC_BASE_URL": "https://new-api.livchat.company",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_ANTHROPIC_AUTH_TOKEN>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5[1m]",

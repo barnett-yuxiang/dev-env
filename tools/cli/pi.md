@@ -25,7 +25,7 @@ pi 自管理安装（managed install）：`~/bin/pi` 软链到 `~/.pi/agent/bin/
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
     "anthropic": {
-      "baseUrl": "https://new-api.iohubonline.club"
+      "baseUrl": "https://new-api.livchat.company"
     }
   }
 }
